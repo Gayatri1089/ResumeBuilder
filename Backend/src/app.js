@@ -6,10 +6,12 @@ const interviewRouter = require('./routes/interview.routes');
 
 const app = express();
 
+const allowedOrigins = ['https://resumebuilder-frontend-12sc.onrender.com', 'http://localhost:5173'];
+
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
 }))
 
