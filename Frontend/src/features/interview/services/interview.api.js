@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://localhost:3000",
+    baseURL: "https://resumebuilder-backend-8m3j.onrender.com/",
     withCredentials: true,
 })
 
