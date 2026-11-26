@@ -8,16 +8,22 @@ export const useAuth = () => {
     const {user, setUser, loading, setLoading} = context;
 
     const handleLogin = async ({ email, password }) => {
-        setLoading(true)
-        try {
-            const data = await login({ email, password })
-            setUser(data.user)
-        } catch (err) {
+    setLoading(true);
 
-        } finally {
-            setLoading(false)
-        }
+    try {
+        const data = await login({ email, password });
+        setUser(data.user);
+        return data;
+    } catch (error) {
+        console.error(
+            "Login failed:",
+            error.response?.data || error.message
+        );
+        throw error;
+    } finally {
+        setLoading(false);
     }
+};
 
     const handleRegister = async({username, email, password}) => {
         setLoading(true);
